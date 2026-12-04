@@ -8,3 +8,6 @@ Cotes : relevé au pied à coulisse, corrigé par la vérification photo pour A3
 depuis le bord ouvert) et C3 = 8,7. Non confirmés : profondeurs B6, B7p, B13, C6, position des creux ronds
 (supposés sur la tranche supérieure), A6. Non modélisés : marche au dos de la plaquette, lèvre vue sur la
 vue de bout, marques d'éjecteurs.
+
+**Pièce réelle = assemblage** : la plaquette est plantée debout dans la rainure du dos du corps
+(côté fermé au fond, fente vers le haut). `piece-z489.stl` = les deux fusionnés, face avant sur le plateau.

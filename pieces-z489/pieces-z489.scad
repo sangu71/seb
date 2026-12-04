@@ -2,7 +2,7 @@
 // Cotes en mm. Relevé au pied à coulisse de Flo, corrigé par la vérification photo
 // (A3, A4, C3). Les lignes marquées "HYPOTHÈSE" ne sont pas confirmées.
 $fn = 64;
-piece = "les_deux";   // "plaquette", "corps" ou "les_deux"
+piece = "assemblee";  // "assemblee" (pièce réelle), "plaquette", "corps" ou "les_deux"
 
 // ---------- A · Plaquette en U ----------
 A1 = 23.5;   // largeur
@@ -64,3 +64,10 @@ module corps() {
 
 if (piece == "plaquette" || piece == "les_deux") translate([0, B2 + 8, 0]) plaquette();
 if (piece == "corps"     || piece == "les_deux") corps();
+
+// Pièce réelle : plaquette plantée debout dans la rainure du dos, côté fermé au fond, fente vers l'extérieur
+module assemblee() union() {
+    corps();
+    translate([(B1 - A2) / 2, B14 + B12 / 2 - A6 / 2, B13]) multmatrix([[0, 1, 0, 0], [0, 0, 1, 0], [-1, 0, 0, 0], [0, 0, 0, 1]]) plaquette();
+}
+if (piece == "assemblee") assemblee();

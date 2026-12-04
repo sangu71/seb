@@ -26,8 +26,8 @@ save(c,'corps-z489.stl',flip=True)   # face avant posée sur le plateau
 # ---- Pièce assemblée : plaquette debout sur le relief du dos ----
 # Repère du corps : X longueur, Y hauteur, Z épaisseur (dos z=0, relief vers z<0).
 # Côté fermé de la plaquette au fond de la rainure (z=B13), fente vers l'extérieur ; centrée en longueur et sur la rainure.
-# Placée sur le relief du dos, centrée dessus (demande de Flo), enfoncée de 1,5 mm
-xc=B16+B9/2; yc=B2-B15-B10/2; zb=-B11+1.5
+# Placée sur le relief du dos, centrée en longueur, contre le bord côté rainure (demande de Flo), enfoncée de 1,5 mm
+xc=B16+B9/2; yc=B2-B15-B10+A6/2; zb=-B11+1.5   # face alignée sur le bord du relief côté rainure
 T=np.array([[0,1,0,xc-A2/2],[0,0,1,yc-A6/2],[-1,0,0,zb],[0,0,0,1]],float)
 pl_m=pl.to_mesh(); pt=trimesh.Trimesh(pl_m.vert_properties[:,:3],pl_m.tri_verts); pt.apply_transform(T)
 pm=m3.Manifold(m3.Mesh(vert_properties=np.asarray(pt.vertices,np.float32),tri_verts=np.asarray(pt.faces,np.uint32)))

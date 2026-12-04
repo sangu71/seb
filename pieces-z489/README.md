@@ -9,5 +9,5 @@ depuis le bord ouvert) et C3 = 8,7. Non confirmés : profondeurs B6, B7p, B13, C
 (supposés sur la tranche supérieure), A6. Non modélisés : marche au dos de la plaquette, lèvre vue sur la
 vue de bout, marques d'éjecteurs.
 
-**Pièce réelle = assemblage** : la plaquette est debout, centrée sur le relief du dos du corps
+**Pièce réelle = assemblage** : la plaquette est debout, sur le relief du dos, contre son bord côté rainure, centrée en longueur
 (enfoncée de 1,5 mm, fente vers le haut). `piece-z489.stl` = les deux fusionnés, face avant sur le plateau.

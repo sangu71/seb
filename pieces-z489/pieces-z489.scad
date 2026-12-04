@@ -27,8 +27,8 @@ B4 = 37.6;  B5 = 11.6;  B6 = 5.0;       // logement avant : longueur, hauteur, p
 B17 = 1.7;                              // rebord supérieur du logement
 B7 = 3.5;   B7p = 1.5;  B8 = 9.0;       // creux ronds : diamètre, profondeur, entraxe
 B9 = 20.7;  B10 = 5.3;  B11 = 2.8;      // relief au dos : longueur, largeur, saillie
-B12 = 2.3;  B13 = 1.5;  B14 = 6.1;      // rainure au dos : largeur, profondeur, bas -> bord inf.
-B15 = 3.5;  B16 = 9.8;                  // relief : depuis le haut, depuis la gauche
+B12 = 2.3;  B13 = 1.5;  B14 = 6.1;      // rainure au dos : largeur, profondeur, distance au bord opposé aux crans
+B15 = 3.5;  B16 = 9.8;                  // relief : depuis le bord des crans, depuis la gauche
 
 // ---------- C · Crans ----------
 nb_crans = 4;
@@ -36,27 +36,26 @@ C1 = 5.0;   // largeur d'un cran
 C2 = 3.0;   // hauteur d'un cran vue de face
 C3 = 8.7;   // pas (relevé 8,3 ; photo 8,6-8,9)
 C4 = 6.8;   // bord gauche -> centre du 1er cran
-C6 = 3.6;   // profondeur du cran dans l'épaisseur, depuis la face avant
+C5 = 4.4;   // hauteur de la bande à crans (du bas au sommet d'une dent)
+C6 = 3.6;   // saillie de la bande à crans devant la face avant (= profondeur des crans)
 
-// Repère : X = longueur, Y = hauteur (0 = bas, côté crans), Z = épaisseur (0 = dos, B3 = face avant)
+// Repère : X = longueur, Y = hauteur (0 = bord des crans), Z = épaisseur (0 = dos, B3 = face avant)
 module corps() {
     difference() {
         union() {
             cube([B1, B2, B3]);
-            // relief au dos
-            translate([B16, B2 - B15 - B10, -B11]) cube([B9, B10, B11 + 0.01]);
+            translate([0, 0, B3 - 0.01]) cube([B1, C5, C6 + 0.01]);            // bande à crans en saillie à l'avant
+            translate([B16, B15, -B11]) cube([B9, B10, B11 + 0.01]);           // relief au dos, côté crans
         }
-        // logement avant
-        translate([(B1 - B4) / 2, B2 - B17 - B5, B3 - B6]) cube([B4, B5, B6 + 1]);
-        // rainure au dos, sur toute la longueur
-        translate([-1, B14, -1]) cube([B1 + 2, B12, B13 + 1]);
-        // crans en U, ouverts vers le bas, creusés depuis la face avant
+        translate([(B1 - B4) / 2, B2 - B17 - B5, B3 - B6]) cube([B4, B5, B6 + 1]);   // logement avant
+        translate([-1, B2 - B14 - B12, -1]) cube([B1 + 2, B12, B13 + 1]);           // rainure au dos, côté opposé aux crans
+        // crans en U ouverts vers le haut (fond arrondi), à travers toute la saillie de la bande
         for (i = [0 : nb_crans - 1])
-            translate([C4 + i * C3, 0, B3 - C6]) {
-                translate([-C1 / 2, -1, 0]) cube([C1, C2 - C1 / 2 + 1, C6 + 1]);
-                translate([0, C2 - C1 / 2, 0]) cylinder(d = C1, h = C6 + 1);
+            translate([C4 + i * C3, C5 - C2 + C1 / 2, B3]) {
+                translate([-C1 / 2, 0, 0]) cube([C1, C2, C6 + 1]);
+                cylinder(d = C1, h = C6 + 1);
             }
-        // HYPOTHÈSE : creux ronds sur la tranche supérieure, centrés en longueur et en épaisseur
+        // HYPOTHÈSE : creux ronds sur la tranche opposée aux crans
         for (s = [-1, 1])
             translate([B1 / 2 + s * B8 / 2, B2 - B7p, B3 / 2]) rotate([-90, 0, 0]) cylinder(d = B7, h = B7p + 1);
     }
@@ -68,6 +67,6 @@ if (piece == "corps"     || piece == "les_deux") corps();
 // Pièce réelle : plaquette debout sur le relief du dos, centrée en longueur, face alignée sur le bord du relief côté rainure, enfoncée de 1,5 mm, fente vers l'extérieur
 module assemblee() union() {
     corps();
-    translate([B16 + B9 / 2 - A2 / 2, B2 - B15 - B10, -B11 + 1.5]) multmatrix([[0, 1, 0, 0], [0, 0, 1, 0], [-1, 0, 0, 0], [0, 0, 0, 1]]) plaquette();
+    translate([B16 + B9 / 2 - A2 / 2, B15 + B10 - A6, -B11 + 1.5]) multmatrix([[0, 1, 0, 0], [0, 0, 1, 0], [-1, 0, 0, 0], [0, 0, 0, 1]]) plaquette();
 }
 if (piece == "assemblee") assemblee();

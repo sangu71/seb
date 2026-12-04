@@ -10,4 +10,7 @@ depuis le bord ouvert) et C3 = 8,7. Non confirmés : profondeurs B6, B7p, B13, C
 vue de bout, marques d'éjecteurs.
 
 **Pièce réelle = assemblage** : la plaquette est debout, sur le relief du dos, contre son bord côté rainure, centrée en longueur
-(enfoncée de 1,5 mm, fente vers le haut). `piece-z489.stl` = les deux fusionnés, face avant sur le plateau.
+(enfoncée de 1,5 mm, fente vers le haut). `piece-z489.stl` = les deux fusionnés, posé sur le bord des crans ; supports nécessaires sous la plaquette.
+
+Correction : les crans sont taillés dans une bande en saillie à l'avant (C5 = 4,4 de haut, C6 = 3,6 de saillie),
+ouverts vers le haut. Au dos, le relief est côté crans et la rainure côté opposé (vue de bout).

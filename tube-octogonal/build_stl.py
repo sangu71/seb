@@ -12,10 +12,15 @@ def sq(x,y,w,hh): return CS.square([w,hh]).translate([x,y])
 cont=oct_-sq(-T4/2,h-Gp,T4,Gp+1)-sq(-T4/2,-h-1,T4,Gp+1)
 trou=cont.offset(-T6,m3.JoinType.Miter)+sq(-(T4/2+T6),h-Gp-T6-0.01,T4+2*T6,T6-T7+0.01)+sq(-(T4/2+T6),-h+Gp+T7,T4+2*T6,T6-T7+0.01)
 prof=cont-trou
+Ch,Cr,Cn=2,0.6,10
 AILETTES=False
 for s in((-1,1) if AILETTES else ()):
     prof+=sq(T8/2 if s>0 else -h+T6-0.01,-T10/2,h-T6-T8/2+0.01,T10)
     prof+=sq(-T10/2,T9/2 if s>0 else -h+Gp+T7-0.01,T10,h-Gp-T7-T9/2+0.01)
-m=m3.Manifold.extrude(prof,H).to_mesh()
+M=m3.Manifold.extrude(prof,H-Ch).translate([0,0,Ch])
+for i in range(Cn):
+    p=cont.offset(-Cr*(1-(i+0.5)/Cn),m3.JoinType.Miter)-trou
+    M+=m3.Manifold.extrude(p,Ch/Cn+0.01).translate([0,0,i*Ch/Cn])
+m=M.to_mesh()
 T=trimesh.Trimesh(m.vert_properties[:,:3],m.tri_verts); T.apply_translation(-T.bounds[0]); T.export('tube-octogonal.stl')
 print('watertight',T.is_watertight,'dims',np.round(T.extents,2),'vol %.1f cm3'%(T.volume/1000))

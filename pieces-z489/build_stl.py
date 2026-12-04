@@ -13,6 +13,8 @@ C1,C2,C3,C4,C5,C6=5.0,3.0,8.7,6.8,4.4,3.6
 c=box(0,0,0,B1,B2,B3)+box(0,0,B3-0.01,B1,C5,C6+0.01)+box(B16,B15,-B11,B9,B10,B11+0.01)
 c-=box((B1-B4)/2,B2-B17-B5,B3-B6,B4,B5,B6+1)                 # logement avant
 c-=box(-1,B2-B14-B12,-1,B1+2,B12,B13+1)                       # rainure au dos, côté opposé aux crans
+Rf=1.0                                                        # rainure avant 1 x 1 mm, juste au-dessus de la bande à crans
+c-=box(-1,C5,B3-Rf,B1+2,Rf,Rf+1)
 for i in range(4):                                            # crans en U ouverts vers le haut, à travers la bande
     x=C4+i*C3; yb=C5-C2+C1/2
     c-=box(x-C1/2,yb,B3,C1,C2,C6+1); c-=cyl(x,yb,B3,C1,C6+1)

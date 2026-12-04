@@ -32,6 +32,7 @@ B15 = 3.5;  B16 = 9.8;                  // relief : depuis le bord des crans, de
 
 // ---------- C · Crans ----------
 nb_crans = 4;
+Rf = 1.0;   // rainure avant : largeur = profondeur, juste au-dessus de la bande à crans
 C1 = 5.0;   // largeur d'un cran
 C2 = 3.0;   // hauteur d'un cran vue de face
 C3 = 8.7;   // pas (relevé 8,3 ; photo 8,6-8,9)
@@ -49,6 +50,7 @@ module corps() {
         }
         translate([(B1 - B4) / 2, B2 - B17 - B5, B3 - B6]) cube([B4, B5, B6 + 1]);   // logement avant
         translate([-1, B2 - B14 - B12, -1]) cube([B1 + 2, B12, B13 + 1]);           // rainure au dos, côté opposé aux crans
+        translate([-1, C5, B3 - Rf]) cube([B1 + 2, Rf, Rf + 1]);                     // rainure avant 1 x 1, au-dessus des crans
         // crans en U ouverts vers le haut (fond arrondi), à travers toute la saillie de la bande
         for (i = [0 : nb_crans - 1])
             translate([C4 + i * C3, C5 - C2 + C1 / 2, B3]) {

@@ -4,7 +4,7 @@ $fn = 48;
 H  = 100;    // hauteur demandée
 W  = 37;     // T1 mesuré au pied à coulisse
 t  = 2.61;    // épaisseur de paroi
-Gl = 10.88;   // largeur des gorges (sur les plats haut et bas)
+Gl = 8.5;     // largeur des gorges (T4 = 8,5 mesuré)
 Gp = 3.5;     // profondeur des gorges (T3 = 30 mesuré : (37-30)/2)
 Al = 5.66;    // longueur des ailettes depuis la paroi
 Ae = 1.57;    // épaisseur des ailettes

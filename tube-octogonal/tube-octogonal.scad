@@ -1,14 +1,13 @@
 // Tube octogonal à 4 ailettes intérieures et 2 gorges (dessus/dessous)
-// Proportions relevées sur photos ; échelle ESTIMÉE (voir README) :
-// mesure W au pied à coulisse (entre deux plats opposés, côtés sans gorge) et corrige.
+// W mesuré (T1 = 37). Autres cotes : proportions photo mises à l'échelle, à confirmer (T2-T12).
 $fn = 48;
 H  = 100;    // hauteur demandée
-W  = 42.5;   // largeur entre plats (ESTIMATION photo 40-45 ; 40 si tube octo 40 standard)
-t  = 3.0;    // épaisseur de paroi
-Gl = 12.5;   // largeur des gorges (sur les plats haut et bas)
-Gp = 4.5;    // profondeur des gorges
-Al = 6.5;    // longueur des ailettes depuis la paroi
-Ae = 1.8;    // épaisseur des ailettes
+W  = 37;     // T1 mesuré au pied à coulisse
+t  = 2.61;    // épaisseur de paroi
+Gl = 10.88;   // largeur des gorges (sur les plats haut et bas)
+Gp = 3.92;    // profondeur des gorges
+Al = 5.66;    // longueur des ailettes depuis la paroi
+Ae = 1.57;    // épaisseur des ailettes
 
 module octo(w) rotate(22.5) circle(d = w / cos(22.5), $fn = 8);
 module contour() difference() {

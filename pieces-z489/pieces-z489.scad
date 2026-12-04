@@ -65,9 +65,9 @@ module corps() {
 if (piece == "plaquette" || piece == "les_deux") translate([0, B2 + 8, 0]) plaquette();
 if (piece == "corps"     || piece == "les_deux") corps();
 
-// Pièce réelle : plaquette plantée debout dans la rainure du dos, côté fermé au fond, fente vers l'extérieur
+// Pièce réelle : plaquette debout, centrée sur le relief du dos, enfoncée de 1,5 mm, fente vers l'extérieur
 module assemblee() union() {
     corps();
-    translate([(B1 - A2) / 2, B14 + B12 / 2 - A6 / 2, B13]) multmatrix([[0, 1, 0, 0], [0, 0, 1, 0], [-1, 0, 0, 0], [0, 0, 0, 1]]) plaquette();
+    translate([B16 + B9 / 2 - A2 / 2, B2 - B15 - B10 / 2 - A6 / 2, -B11 + 1.5]) multmatrix([[0, 1, 0, 0], [0, 0, 1, 0], [-1, 0, 0, 0], [0, 0, 0, 1]]) plaquette();
 }
 if (piece == "assemblee") assemblee();

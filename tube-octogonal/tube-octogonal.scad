@@ -1,25 +1,34 @@
-// Tube octogonal à 4 ailettes intérieures et 2 gorges (dessus/dessous)
-// W mesuré (T1 = 37). Autres cotes : proportions photo mises à l'échelle, à confirmer (T2-T12).
+// Tube octogonal à 2 gorges (dessus/dessous), sans ailettes par défaut
+// Paramètres = codes du guide (guide-cotes-tube.png). Octogone régulier (T2 = T5 = T1).
 $fn = 48;
-H  = 100;    // hauteur demandée
-W  = 37;     // T1 mesuré au pied à coulisse
-t  = 2.61;    // épaisseur de paroi
-Gl = 8.5;     // largeur des gorges (T4 = 8,5 mesuré)
-Gp = 3.5;     // profondeur des gorges (T3 = 30 mesuré : (37-30)/2)
-Al = 5.66;    // longueur des ailettes depuis la paroi
-Ae = 1.57;    // épaisseur des ailettes
+ailettes = false;   // true pour remettre les 4 ailettes intérieures (la « croix »)
+H   = 100;   // hauteur
+T1  = 37;    // entre plats gauche/droite            (mesuré)
+T3  = 30;    // entre les deux fonds de gorge        (mesuré)
+T4  = 8.5;   // ouverture d'une gorge                (mesuré)
+T6  = 2.5;   // paroi des plats                      (mesuré)
+T7  = 1.5;   // paroi au fond des gorges             (mesuré)
+T8  = 20.5;  // pointe à pointe, ailettes gauche/droite (confirmé)
+T9  = 13.5;  // pointe à pointe, ailettes haut/bas      (confirmé)
+T10 = 1.57;  // épaisseur des ailettes               (confirmé, ~1,6)
 
+h  = T1 / 2;
+Gp = (T1 - T3) / 2;          // profondeur de gorge
 module octo(w) rotate(22.5) circle(d = w / cos(22.5), $fn = 8);
 module contour() difference() {
-    octo(W);
-    for (s = [-1, 1]) translate([-Gl / 2, s > 0 ? W / 2 - Gp : -W / 2 - 1]) square([Gl, Gp + 1]);
+    octo(T1);
+    for (s = [-1, 1]) translate([-T4 / 2, s > 0 ? h - Gp : -h - 1]) square([T4, Gp + 1]);
+}
+module trou() {
+    offset(delta = -T6) contour();
+    // fond de gorge aminci à T7
+    for (s = [-1, 1]) translate([-(T4 / 2 + T6), s > 0 ? h - Gp - T6 - 0.01 : -h + Gp + T7]) square([T4 + 2 * T6, T6 - T7 + 0.01]);
 }
 module profil() {
-    difference() { contour(); offset(delta = -t) contour(); }
-    // ailettes : gauche/droite depuis les plats, haut/bas depuis le fond des gorges
-    for (s = [-1, 1]) {
-        translate([s > 0 ? W / 2 - t - Al : -W / 2 + t - 0.01, -Ae / 2]) square([Al + 0.01, Ae]);
-        translate([-Ae / 2, s > 0 ? W / 2 - Gp - t - Al : -W / 2 + Gp + t - 0.01]) square([Ae, Al + 0.01]);
+    difference() { contour(); trou(); }
+    if (ailettes) for (s = [-1, 1]) {
+        translate([s > 0 ? T8 / 2 : -h + T6 - 0.01, -T10 / 2]) square([h - T6 - T8 / 2 + 0.01, T10]);
+        translate([-T10 / 2, s > 0 ? T9 / 2 : -h + Gp + T7 - 0.01]) square([T10, h - Gp - T7 - T9 / 2 + 0.01]);
     }
 }
 linear_extrude(H) profil();

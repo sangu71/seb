@@ -1,7 +1,7 @@
 # Même géométrie que tube-octogonal.scad, sans OpenSCAD (manifold3d + trimesh)
 import manifold3d as m3, trimesh, numpy as np, math
 CS=m3.CrossSection
-H,W,t,Gl,Gp,Al,Ae=100,37,2.61,10.88,3.92,5.66,1.57
+H,W,t,Gl,Gp,Al,Ae=100,37,2.61,10.88,3.5,5.66,1.57
 R=W/2/math.cos(math.pi/8)
 oct_=CS([[(R*math.cos(math.pi/8+k*math.pi/4),R*math.sin(math.pi/8+k*math.pi/4)) for k in range(8)]])
 def sq(x,y,w,h): return CS.square([w,h]).translate([x,y])
